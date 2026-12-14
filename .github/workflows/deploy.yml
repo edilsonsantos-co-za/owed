@@ -14,6 +14,10 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Tests must pass before anything ships (see tests.yml).
+  tests:
+    uses: ./.github/workflows/tests.yml
+
   # Ships the committed files straight to the VPS and builds the Owed image there: no image registry.
   # Same layout as `console vps:deploy` (linux-workspace): files land in APP_DIR with a
   # .deploy-manifest, and server-only .env files are never shipped or overwritten.
@@ -22,6 +26,7 @@ jobs:
   # App keys (optional, repo or environment secrets): ANTHROPIC_API_KEY, PAYPAL_CLIENT_ID, PAYPAL_CLIENT_SECRET,
   # AG_STUDIO_LICENSE_KEY, OWED_YOUTUBE_ID. scripts/deploy/server-env.sh writes them into the server's .env.
   deploy:
+    needs: tests
     runs-on: ubuntu-latest
     environment: production
     env:
