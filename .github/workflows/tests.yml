@@ -31,8 +31,8 @@ jobs:
       - name: ESLint
         run: npm run lint
 
-      - name: TypeScript
-        run: npm run typecheck
+      - name: TypeScript (after generating the Next.js route types)
+        run: npx next typegen && npm run typecheck
 
       - name: Tests
         run: npm test
